@@ -1,150 +1,1254 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Miftah Bhat — B.A. (Hons.) Psychology student portfolio">
-  <title>Miftah Bhat | Student Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Miftah Bhat · Psychology Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      --bg: #05110d;
+      --bg-elevated: #0a1d17;
+      --ink: #eef8f3;
+      --muted: #9ebcb0;
+      --soft: #6c8d80;
+      --mint: #5eead0;
+      --mint-deep: #159982;
+      --saffron: #ffb547;
+      --rose: #ff7a8a;
+      --sky: #7fd6ff;
+      --glass-a: rgba(255, 255, 255, 0.11);
+      --glass-b: rgba(255, 255, 255, 0.03);
+      --edge: rgba(255, 255, 255, 0.18);
+      --edge-bright: rgba(255, 255, 255, 0.34);
+      --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+      --font-serif: "Fraunces", Georgia, serif;
+      --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --shadow-glass: 0 24px 64px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    img { max-width: 100%; display: block; }
+    [hidden]:not([hidden="until-found" i]) { display: none !important; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      padding-bottom: max(72px, env(safe-area-inset-bottom, 0px));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      z-index: 60;
+      background: var(--bg);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.9) 0.65px, transparent 0.65px);
+      background-size: 4px 4px;
+    }
+
+    .progress-track {
+      position: fixed;
+      top: env(safe-area-inset-top, 0px);
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 70;
+      background: rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--mint), var(--saffron), var(--rose));
+      box-shadow: 0 0 12px rgba(94, 234, 208, 0.6);
+      transition: width 0.08s linear;
+    }
+
+    #scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .blob {
+      position: fixed;
+      z-index: 0;
+      border-radius: 50%;
+      filter: blur(84px);
+      pointer-events: none;
+      will-change: transform;
+    }
+    .b1 {
+      width: 48vmax;
+      height: 48vmax;
+      background: radial-gradient(circle, #12a892 0%, #095c4f 70%, transparent 100%);
+      top: -16vmax;
+      left: -14vmax;
+      opacity: 0.48;
+      animation: driftA 26s ease-in-out infinite alternate;
+    }
+    .b2 {
+      width: 38vmax;
+      height: 38vmax;
+      background: radial-gradient(circle, #e59324 0%, #7d4809 70%, transparent 100%);
+      bottom: -12vmax;
+      right: -10vmax;
+      opacity: 0.34;
+      animation: driftB 32s ease-in-out infinite alternate;
+    }
+    .b3 {
+      width: 30vmax;
+      height: 30vmax;
+      background: radial-gradient(circle, #db546e 0%, #6c1c2c 70%, transparent 100%);
+      top: 40vh;
+      right: 16vw;
+      opacity: 0.22;
+      animation: driftC 38s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftA { to { transform: translate3d(6vmax, 5vmax, 0) scale(1.12); } }
+    @keyframes driftB { to { transform: translate3d(-5vmax, -4vmax, 0) scale(1.08); } }
+    @keyframes driftC { to { transform: translate3d(-4vmax, 6vmax, 0) scale(0.95); } }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    nav {
+      position: fixed;
+      z-index: 55;
+      top: calc(env(safe-area-inset-top, 0px) + 14px);
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: calc(100% - 28px);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(16, 38, 30, 0.78), rgba(8, 22, 17, 0.68));
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      backdrop-filter: blur(22px) saturate(175%);
+      border: 1px solid var(--edge);
+      box-shadow: 0 14px 42px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+
+    nav .mark {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      padding: 7px 13px;
+      color: #04241d;
+      background: linear-gradient(135deg, var(--mint), #8ef5e2);
+      border-radius: 999px;
+      flex: none;
+      box-shadow: 0 4px 14px rgba(94, 234, 208, 0.32);
+    }
+
+    nav .links {
+      display: flex;
+      gap: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+    nav .links::-webkit-scrollbar { display: none; }
+
+    nav a {
+      position: relative;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    nav a:hover, nav a:focus-visible {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.09);
+      outline: none;
+    }
+
+    nav a.active {
+      color: var(--ink);
+      background: rgba(94, 234, 208, 0.16);
+      box-shadow: inset 0 0 0 1px rgba(94, 234, 208, 0.35);
+    }
+
+    .glass {
+      position: relative;
+      background: linear-gradient(145deg, var(--glass-a), var(--glass-b));
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      backdrop-filter: blur(24px) saturate(165%);
+      border: 1px solid var(--edge);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-glass);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass:hover {
+      border-color: var(--edge-bright);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+    }
+
+    .glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(460px circle at var(--mx, 30%) var(--my, 0%), rgba(255, 255, 255, 0.15), transparent 58%);
+      opacity: 0.85;
+    }
+
+    .tilt {
+      transform-style: preserve-3d;
+      transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      will-change: transform;
+    }
+    .tilt > .lift { transform: translateZ(28px); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      line-height: 1.06;
+      margin: 0;
+      text-wrap: balance;
+    }
+    h2 {
+      font-size: clamp(2rem, 4.4vw, 2.95rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    p { margin: 0; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--mint);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 10px currentColor;
+    }
+
+    .muted { color: var(--muted); }
+
+    section {
+      padding-top: 108px;
+      scroll-margin-top: 24px;
+    }
+
+    .head {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 32px;
+      max-width: 64ch;
+    }
+
+    .hero {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 104px);
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .hero-main {
+      border-radius: var(--radius-xl);
+      padding: clamp(28px, 5vw, 56px);
+      display: grid;
+      gap: 20px;
+      align-content: center;
+      min-width: 0;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--saffron);
+      background: rgba(255, 181, 71, 0.12);
+      border: 1px solid rgba(255, 181, 71, 0.32);
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--saffron);
+      box-shadow: 0 0 0 0 rgba(255, 181, 71, 0.7);
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 181, 71, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(255, 181, 71, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 181, 71, 0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(3.2rem, 10.5vw, 6.4rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.98;
+    }
+    .hero h1 span {
+      display: block;
+      background: linear-gradient(105deg, var(--mint) 10%, #a8f7e8 42%, var(--saffron) 88%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .role {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .role em {
+      font-style: normal;
+      color: var(--soft);
+      margin: 0 6px;
+    }
+
+    .lede {
+      max-width: 54ch;
+      color: var(--muted);
+      font-size: 16.5px;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .stat {
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      display: grid;
+      gap: 6px;
+      align-content: center;
+    }
+    .stat small {
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .stat b {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .stat .sub {
+      font-size: 13.5px;
+      color: var(--soft);
+    }
+
+    .cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 14.5px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--edge);
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--edge-bright);
+    }
+    .btn:active { transform: translateY(0); }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--mint), #7ff2dd);
+      color: #04251e;
+      border-color: transparent;
+      box-shadow: 0 10px 26px rgba(94, 234, 208, 0.28);
+    }
+    .btn.primary:hover {
+      box-shadow: 0 14px 34px rgba(94, 234, 208, 0.4);
+      filter: brightness(1.03);
+    }
+
+    .btn:focus-visible, a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--saffron);
+      outline-offset: 3px;
+    }
+
+    .grid { display: grid; gap: 20px; }
+    .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .card {
+      padding: 28px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      min-width: 0;
+    }
+
+    .kv {
+      display: grid;
+      grid-template-columns: minmax(115px, auto) 1fr;
+      gap: 12px 20px;
+      margin: 0;
+    }
+    .kv > div {
+      display: contents;
+    }
+    .kv dt {
+      color: var(--soft);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .kv dd {
+      margin: 0;
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .kv > div:last-child dt,
+    .kv > div:last-child dd {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .orb {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      margin-bottom: 4px;
+      position: relative;
+      background: radial-gradient(circle at 30% 28%, #ffffff 0%, var(--c) 42%, rgba(0, 0, 0, 0.45) 100%);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 22px color-mix(in srgb, var(--c) 38%, transparent);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .when {
+      font-family: var(--font-display);
+      font-size: 2.15rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--saffron);
+      line-height: 1;
+    }
+
+    .note {
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 4px;
+    }
+    .tag {
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(94, 234, 208, 0.08);
+      border: 1px solid rgba(94, 234, 208, 0.24);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .tag:hover {
+      transform: translateY(-1px);
+      background: rgba(94, 234, 208, 0.15);
+      border-color: rgba(94, 234, 208, 0.45);
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 28px;
+      margin: 6px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .skills li {
+      position: relative;
+      padding-left: 18px;
+      display: grid;
+      gap: 3px;
+    }
+    .skills li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      opacity: 0.85;
+    }
+    .skills b {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .skills span {
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .rows {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.75fr 2.4fr;
+      gap: 18px;
+      align-items: center;
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .row:hover {
+      background: rgba(255, 255, 255, 0.075);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .pill {
+      justify-self: start;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .pill.planned {
+      background: rgba(255, 181, 71, 0.15);
+      color: var(--saffron);
+      border: 1px solid rgba(255, 181, 71, 0.36);
+    }
+    .pill.on {
+      background: rgba(94, 234, 208, 0.14);
+      color: var(--mint);
+      border: 1px solid rgba(94, 234, 208, 0.36);
+    }
+
+    .quote {
+      border-radius: var(--radius-xl);
+      padding: clamp(30px, 5vw, 52px);
+      margin-bottom: 22px;
+      background: linear-gradient(135deg, rgba(94, 234, 208, 0.12), rgba(255, 181, 71, 0.06) 55%, rgba(255, 255, 255, 0.03));
+    }
+    .quote p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.5rem, 3.6vw, 2.45rem);
+      line-height: 1.24;
+      color: var(--ink);
+      text-wrap: balance;
+      max-width: 34ch;
+    }
+
+    .steps {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .step {
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .step .n {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 2.35rem;
+      color: var(--rose);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .step.is-selected {
+      border-color: rgba(255, 122, 138, 0.55);
+      background: linear-gradient(145deg, rgba(255, 122, 138, 0.14), rgba(255, 255, 255, 0.04));
+    }
+    .step.is-selected .n {
+      color: var(--saffron);
+    }
+
+    .contact {
+      border-radius: var(--radius-xl);
+      padding: clamp(30px, 5vw, 52px);
+      display: grid;
+      gap: 18px;
+      justify-items: start;
+    }
+    .mail {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.25rem, 4vw, 2.15rem);
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+      user-select: all;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: max(24px, env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translate(-50%, 16px);
+      z-index: 80;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(10, 31, 24, 0.94);
+      border: 1px solid rgba(94, 234, 208, 0.45);
+      color: var(--mint);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--soft);
+      font-size: 13.5px;
+      line-height: 1.65;
+      max-width: 74ch;
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-side { grid-template-columns: 1fr 1fr; }
+      .g3, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .row { grid-template-columns: 1fr; gap: 10px; }
+    }
+
+    @media (max-width: 660px) {
+      .g2, .g3, .steps, .timeline, .hero-side, .skills { grid-template-columns: 1fr; }
+      section { padding-top: 84px; }
+      nav .mark { display: none; }
+      .card, .hero-main, .quote, .contact { padding: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .blob, .pulse-dot { animation: none; }
+      .tilt, .reveal, .btn, .tag, .step { transition: none; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
 <body>
-  <main class="portfolio">
-    <section class="cover page" id="home">
-      <div class="cover-top"><span>STUDENT PORTFOLIO</span><span>2026</span></div>
-      <div class="cover-content">
-        <p class="eyebrow">A JOURNEY IN PSYCHOLOGY</p>
-        <h1>Miftah<br><span>Bhat</span></h1>
-        <p class="degree">B.A. (Hons.) Psychology</p>
-        <p class="university">Lovely Professional University</p>
-        <div class="aspiration">ASPIRING CLINICAL PSYCHOLOGIST</div>
-        <p class="intro">A student journey shaped by curiosity, resilience and a commitment to meaningful humanitarian impact.</p>
+  <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="blob b1" aria-hidden="true"></div>
+  <div class="blob b2" aria-hidden="true"></div>
+  <div class="blob b3" aria-hidden="true"></div>
+
+  <nav aria-label="Primary sections">
+    <span class="mark">MB</span>
+    <div class="links" id="navLinks">
+      <a href="#profile" class="active">Profile</a>
+      <a href="#journey">Journey</a>
+      <a href="#skills">Skills</a>
+      <a href="#growth">Growth</a>
+      <a href="#vision">Vision</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero" id="top">
+      <div class="glass tilt hero-main">
+        <div class="lift" style="display:grid;gap:18px">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+            <span class="eyebrow">Student portfolio 2026</span>
+            <span class="status-chip"><span class="pulse-dot"></span>First-year undergraduate</span>
+          </div>
+          <h1>Miftah <span>Bhat</span></h1>
+          <p class="role">B.A. (Hons.) Psychology <em>·</em> Lovely Professional University</p>
+          <p class="lede">Aspiring clinical psychologist. A student journey shaped by curiosity, resilience and a commitment to meaningful humanitarian impact.</p>
+          <div class="cta">
+            <a class="btn primary" href="#vision">See my vision</a>
+            <a class="btn" href="#contact">Get in touch</a>
+          </div>
+        </div>
       </div>
-      <div class="cover-bottom"><a href="mailto:miftahbhat35@gmail.com">miftahbhat35@gmail.com</a><span>01 — 07</span></div>
-      <div class="cover-orb orb-one"></div><div class="cover-orb orb-two"></div>
+
+      <div class="hero-side">
+        <div class="glass tilt stat reveal">
+          <div class="lift">
+            <small>Current stage</small><br>
+            <b>First year</b>
+            <div class="sub">B.A. (Hons.) Psychology</div>
+          </div>
+        </div>
+        <div class="glass tilt stat reveal">
+          <div class="lift">
+            <small>Expected graduation</small><br>
+            <b>2029</b>
+            <div class="sub">Lovely Professional University</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="profile">
+      <div class="head reveal">
+        <span class="eyebrow">Profile</span>
+        <h2>A little about me</h2>
+      </div>
+
+      <div class="grid g2">
+        <div class="glass tilt card reveal">
+          <p>I am a first-year B.A. (Hons.) Psychology student at Lovely Professional University. I am beginning my academic journey with an interest in understanding people, human behaviour and the many factors that shape emotional and psychological well-being.</p>
+          <p class="muted">My long-term goal is to become a clinical psychologist and contribute to making mental healthcare more accessible, combining learning, compassion and responsible practice.</p>
+        </div>
+
+        <div class="glass tilt card reveal">
+          <dl class="kv">
+            <div><dt>Programme</dt><dd>B.A. (Hons.) Psychology</dd></div>
+            <div><dt>Institution</dt><dd>Lovely Professional University</dd></div>
+            <div><dt>Stage</dt><dd>First year</dd></div>
+            <div><dt>Graduation</dt><dd>2029 (expected)</dd></div>
+            <div><dt>School</dt><dd>St. Joseph's Higher Secondary School, Baramulla</dd></div>
+            <div><dt>School completed</dt><dd>2025</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="grid g3" style="margin-top:20px">
+        <div class="glass tilt card reveal">
+          <span class="orb" style="--c:var(--mint)"></span>
+          <h3>Resilient</h3>
+          <p class="muted">I aim to keep learning through challenges and change.</p>
+        </div>
+        <div class="glass tilt card reveal">
+          <span class="orb" style="--c:var(--saffron)"></span>
+          <h3>Strong</h3>
+          <p class="muted">I value courage, steadiness and purposeful effort.</p>
+        </div>
+        <div class="glass tilt card reveal">
+          <span class="orb" style="--c:var(--rose)"></span>
+          <h3>Capable</h3>
+          <p class="muted">I believe growth comes through practice and opportunity.</p>
+        </div>
+      </div>
     </section>
 
-    <section class="page" id="profile">
-      <header class="running-head"><span>MIFTAH BHAT</span><span>STUDENT PORTFOLIO</span></header>
-      <p class="eyebrow">01 / PROFILE</p>
-      <h2>A little about me</h2>
-      <p class="lead">I am Miftah Bhat, a first-year B.A. (Hons.) Psychology student at Lovely Professional University. I am beginning my academic journey with an interest in understanding people, human behaviour and the many factors that shape emotional and psychological well-being.</p>
-      <p class="lead">My long-term goal is to become a clinical psychologist and contribute to making mental healthcare more accessible. I hope to combine learning, compassion and responsible practice to create a meaningful humanitarian impact.</p>
-      <div class="info-grid">
-        <div class="info-panel"><h3>Academic identity</h3><dl>
-          <dt>Programme</dt><dd>B.A. (Hons.) Psychology</dd>
-          <dt>Institution</dt><dd>Lovely Professional University</dd>
-          <dt>Current stage</dt><dd>First year</dd>
-          <dt>Expected graduation</dt><dd>2029</dd>
-        </dl></div>
-        <div class="info-panel"><h3>Contact</h3><dl>
-          <dt>Email</dt><dd><a href="mailto:miftahbhat35@gmail.com">miftahbhat35@gmail.com</a></dd>
-          <dt>School</dt><dd>St. Joseph's Higher Secondary School, Baramulla</dd>
-          <dt>School completion</dt><dd>2025</dd>
-        </dl></div>
+    <section id="journey">
+      <div class="head reveal">
+        <span class="eyebrow">Academic journey</span>
+        <h2>Learning as a foundation</h2>
       </div>
-      <h3 class="section-subtitle">My guiding qualities</h3>
-      <div class="three-grid qualities">
-        <article><h4>Resilient</h4><p>I aim to keep learning through challenges and change.</p></article>
-        <article><h4>Strong</h4><p>I value courage, steadiness and purposeful effort.</p></article>
-        <article><h4>Capable</h4><p>I believe growth comes through practice and opportunity.</p></article>
-      </div>
-      <footer class="page-number">02</footer>
-    </section>
 
-    <section class="page" id="academic">
-      <header class="running-head"><span>MIFTAH BHAT</span><span>STUDENT PORTFOLIO</span></header>
-      <p class="eyebrow">02 / ACADEMIC JOURNEY</p>
-      <h2>Learning as a foundation</h2>
-      <h3 class="section-subtitle">My academic path</h3>
       <div class="timeline">
-        <div class="timeline-row"><strong>2025</strong><b>School education</b><span>St. Joseph's Higher Secondary School, Baramulla</span></div>
-        <div class="timeline-row"><strong>2026–2029</strong><b>Undergraduate study</b><span>B.A. (Hons.) Psychology, Lovely Professional University<br>Current stage: First year<br>Expected completion: 2029</span></div>
+        <div class="glass tilt card reveal">
+          <span class="when">2025</span>
+          <h3>School education</h3>
+          <p class="muted">St. Joseph's Higher Secondary School, Baramulla</p>
+        </div>
+        <div class="glass tilt card reveal">
+          <span class="when">2026–2029</span>
+          <h3>Undergraduate study</h3>
+          <p class="muted">B.A. (Hons.) Psychology, Lovely Professional University. Currently in first year.</p>
+        </div>
       </div>
-      <h3 class="section-subtitle spaced">Areas I hope to explore</h3>
-      <p>As I progress through my degree, I want to build a sound understanding of psychological concepts and develop the academic habits needed for further study. Areas of interest include human behaviour, mental health, psychological assessment, research and evidence-informed approaches to care.</p>
-      <h3 class="section-subtitle">Academic work and experience</h3>
-      <p>At present, my portfolio is at the beginning of its development. I have not listed formal internships, volunteering roles, awards or completed certifications because none have been provided. This section can be updated as I complete assignments, presentations, projects, workshops and other academic activities.</p>
-      <h3 class="section-subtitle">Current academic record</h3>
-      <p>CGPA / percentage: Not provided.</p>
-      <footer class="page-number">03</footer>
-    </section>
 
-    <section class="page" id="skills">
-      <header class="running-head"><span>MIFTAH BHAT</span><span>STUDENT PORTFOLIO</span></header>
-      <p class="eyebrow">03 / SKILLS &amp; INTERESTS</p>
-      <h2>What I bring, and what I enjoy</h2>
-      <h3 class="section-subtitle">Skills and interests</h3>
-      <div class="three-grid interest-grid">
-        <article><h4>Speaking</h4><p>An interest in expressing ideas and communicating with others.</p></article>
-        <article><h4>Writing</h4><p>An interest in communicating thoughts clearly through words.</p></article>
-        <article><h4>Gardening</h4><p>A personal interest that encourages patience, care and attention.</p></article>
+      <div class="grid g2" style="margin-top:20px">
+        <div class="glass tilt card reveal">
+          <h3>Areas I hope to explore</h3>
+          <div class="tags">
+            <span class="tag">Human behaviour</span>
+            <span class="tag">Mental health</span>
+            <span class="tag">Psychological assessment</span>
+            <span class="tag">Research</span>
+            <span class="tag">Evidence-informed care</span>
+          </div>
+        </div>
+        <div class="glass tilt card reveal">
+          <h3>Work and experience</h3>
+          <p class="muted">My portfolio is at the beginning of its development. No internships, volunteering roles, awards or certifications are listed yet, and my academic record has not been added. This section grows as I complete assignments, projects and workshops.</p>
+        </div>
       </div>
-      <h3 class="section-subtitle spaced">Developing professional capabilities</h3>
-      <p>As I continue my studies, I aim to strengthen skills that are valuable in psychology and in collaborative work:</p>
-      <ul class="capability-list">
-        <li><b>Active listening:</b> giving others attention and seeking to understand their perspectives.</li>
-        <li><b>Empathy and respect:</b> approaching people without judgement and respecting individual differences.</li>
-        <li><b>Critical thinking:</b> evaluating information carefully rather than relying on assumptions.</li>
-        <li><b>Research literacy:</b> learning to read, interpret and communicate psychological research.</li>
-        <li><b>Ethical awareness:</b> understanding confidentiality, boundaries and responsible professional conduct.</li>
-        <li><b>Communication:</b> continuing to develop clear speaking and writing.</li>
-      </ul>
-      <p class="note">These are development goals, not claims of completed professional training or clinical competence.</p>
-      <footer class="page-number">04</footer>
     </section>
 
-    <section class="page" id="development">
-      <header class="running-head"><span>MIFTAH BHAT</span><span>STUDENT PORTFOLIO</span></header>
-      <p class="eyebrow">04 / PROFESSIONAL DEVELOPMENT</p>
-      <h2>A plan for continued growth</h2>
-      <h3 class="section-subtitle">Courses and independent learning</h3>
-      <p>I plan to pursue relevant NPTEL and MOOC courses to complement my university education. I will add course names, providers, completion dates and certificates here as I enrol in and complete them.</p>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Learning route</th><th>Current status</th><th>Next step</th></tr></thead>
-        <tbody>
-          <tr><td>NPTEL</td><td>Planned</td><td>Identify relevant psychology, research or mental-health courses and enrol when suitable.</td></tr>
-          <tr><td>MOOCs</td><td>Planned</td><td>Explore credible courses that support academic foundations and professional development.</td></tr>
-          <tr><td>University learning</td><td>Ongoing</td><td>Engage with coursework, assignments, presentations and research-related learning.</td></tr>
-        </tbody>
-      </table></div>
-      <h3 class="section-subtitle spaced">Building a meaningful record</h3>
-      <p>As opportunities arise, I intend to document learning experiences that demonstrate curiosity, consistency and responsibility. These may include academic projects, seminars, workshops, community initiatives and supervised opportunities appropriate to my level of training.</p>
-      <h3 class="section-subtitle">Activities and achievements</h3>
-      <p>No extracurricular activities, volunteering roles or formal achievements have been listed yet. This is a starting point—not a limitation. Future experiences can be added with dates and brief descriptions.</p>
-      <footer class="page-number">05</footer>
-    </section>
-
-    <section class="page" id="vision">
-      <header class="running-head"><span>MIFTAH BHAT</span><span>STUDENT PORTFOLIO</span></header>
-      <p class="eyebrow">05 / CAREER VISION</p>
-      <h2>The direction I am working towards</h2>
-      <p>My long-term aspiration is to become a clinical psychologist. I want to deepen my understanding of mental health, learn how psychological knowledge is applied responsibly, and contribute to a world in which people can access appropriate mental healthcare with dignity.</p>
-      <h3 class="section-subtitle">My personal vision</h3>
-      <blockquote>“To make mental healthcare more accessible and create a meaningful humanitarian impact.”</blockquote>
-      <h3 class="section-subtitle spaced">A developing roadmap</h3>
-      <div class="roadmap">
-        <article><span>01</span><div><h4>Undergraduate foundation</h4><p>Build strong foundations in psychology, participate actively in coursework, and explore research, ethics and mental-health topics.</p></div></article>
-        <article><span>02</span><div><h4>Postgraduate preparation</h4><p>Research eligible postgraduate pathways and the current professional and regulatory requirements for clinical psychology in India.</p></div></article>
-        <article><span>03</span><div><h4>Specialised training</h4><p>Pursue the recognised education, supervised clinical training and registration requirements applicable at the time of qualification.</p></div></article>
-        <article><span>04</span><div><h4>Meaningful contribution</h4><p>Work towards ethical, evidence-informed practice and initiatives that improve awareness and access to mental-health support.</p></div></article>
+    <section id="skills">
+      <div class="head reveal">
+        <span class="eyebrow">Skills and interests</span>
+        <h2>What I bring, and what I enjoy</h2>
       </div>
-      <p class="note">Note: Professional pathways and eligibility rules can change. I will verify the applicable requirements with official Indian regulatory and university sources before making postgraduate or training decisions.</p>
-      <footer class="page-number">06</footer>
+
+      <div class="grid g3">
+        <div class="glass tilt card reveal">
+          <h3>Speaking</h3>
+          <p class="muted">An interest in expressing ideas and communicating with others.</p>
+        </div>
+        <div class="glass tilt card reveal">
+          <h3>Writing</h3>
+          <p class="muted">An interest in communicating thoughts clearly through words.</p>
+        </div>
+        <div class="glass tilt card reveal">
+          <h3>Gardening</h3>
+          <p class="muted">A personal interest that encourages patience, care and attention.</p>
+        </div>
+      </div>
+
+      <div class="glass tilt card reveal" style="margin-top:20px">
+        <h3>Capabilities I am developing</h3>
+        <ul class="skills">
+          <li><b>Active listening</b><span class="muted">Giving others attention and seeking to understand their perspectives.</span></li>
+          <li><b>Empathy and respect</b><span class="muted">Approaching people without judgement and respecting individual differences.</span></li>
+          <li><b>Critical thinking</b><span class="muted">Evaluating information carefully rather than relying on assumptions.</span></li>
+          <li><b>Research literacy</b><span class="muted">Learning to read, interpret and communicate psychological research.</span></li>
+          <li><b>Ethical awareness</b><span class="muted">Understanding confidentiality, boundaries and responsible professional conduct.</span></li>
+          <li><b>Communication</b><span class="muted">Continuing to develop clear speaking and writing.</span></li>
+        </ul>
+      </div>
+
+      <p class="note reveal" style="margin-top:16px">These are development goals, not claims of completed professional training or clinical competence.</p>
     </section>
 
-    <section class="page closing" id="philosophy">
-      <header class="running-head"><span>MIFTAH BHAT</span><span>STUDENT PORTFOLIO</span></header>
-      <p class="eyebrow">06 / PERSONAL PHILOSOPHY</p>
-      <h2>Growth is a journey</h2>
-      <p class="lead">I see my student years as an opportunity to become more informed, thoughtful and capable. I want to approach psychology with intellectual curiosity, humility and respect for the lived experiences of others.</p>
-      <p class="lead">I am at the beginning of this journey. My aim is to keep learning, seek meaningful experiences and gradually turn my interest in psychology into the knowledge and skills needed to serve people responsibly.</p>
-      <div class="signature"><strong>Miftah Bhat</strong><span>B.A. (Hons.) Psychology</span><a href="mailto:miftahbhat35@gmail.com">miftahbhat35@gmail.com</a></div>
-      <div class="closing-note"><b>Portfolio note</b><p>This portfolio reflects the information provided by the student and is intended as a living document. It can be updated with verified academic results, completed courses, certificates, projects, volunteering and other experiences over time.</p></div>
-      <footer class="page-number">07</footer>
+    <section id="growth">
+      <div class="head reveal">
+        <span class="eyebrow">Professional development</span>
+        <h2>A plan for continued growth</h2>
+        <p class="muted">I plan to pursue relevant NPTEL and MOOC courses alongside my degree. Course names, providers, dates and certificates will be added as I complete them.</p>
+      </div>
+
+      <div class="glass rows reveal">
+        <div class="row">
+          <h3>NPTEL</h3>
+          <span class="pill planned">Planned</span>
+          <p class="muted">Identify relevant psychology, research or mental-health courses and enrol when suitable.</p>
+        </div>
+        <div class="row">
+          <h3>MOOCs</h3>
+          <span class="pill planned">Planned</span>
+          <p class="muted">Explore credible courses that support academic foundations and professional development.</p>
+        </div>
+        <div class="row">
+          <h3>University learning</h3>
+          <span class="pill on">Ongoing</span>
+          <p class="muted">Engage with coursework, assignments, presentations and research-related learning.</p>
+        </div>
+      </div>
+
+      <p class="note reveal" style="margin-top:16px">I intend to document academic projects, seminars, workshops, community initiatives and supervised opportunities appropriate to my level of training. No extracurricular activities or formal achievements are listed yet. This is a starting point, not a limitation.</p>
+    </section>
+
+    <section id="vision">
+      <div class="head reveal">
+        <span class="eyebrow">Career vision</span>
+        <h2>The direction I am working towards</h2>
+      </div>
+
+      <div class="glass tilt quote reveal">
+        <p class="lift">"To make mental healthcare more accessible and create a meaningful humanitarian impact."</p>
+      </div>
+
+      <div class="steps" id="roadmapSteps">
+        <div class="glass tilt card step is-selected reveal" tabindex="0" role="button" aria-pressed="true">
+          <span class="n">1</span>
+          <h3>Undergraduate foundation</h3>
+          <p class="muted">Build strong foundations in psychology, take part actively in coursework, and explore research, ethics and mental-health topics.</p>
+        </div>
+        <div class="glass tilt card step reveal" tabindex="0" role="button" aria-pressed="false">
+          <span class="n">2</span>
+          <h3>Postgraduate preparation</h3>
+          <p class="muted">Research eligible postgraduate pathways and current professional and regulatory requirements for clinical psychology in India.</p>
+        </div>
+        <div class="glass tilt card step reveal" tabindex="0" role="button" aria-pressed="false">
+          <span class="n">3</span>
+          <h3>Specialised training</h3>
+          <p class="muted">Pursue the recognised education, supervised clinical training and registration requirements applicable at the time.</p>
+        </div>
+        <div class="glass tilt card step reveal" tabindex="0" role="button" aria-pressed="false">
+          <span class="n">4</span>
+          <h3>Meaningful contribution</h3>
+          <p class="muted">Work towards ethical, evidence-informed practice and initiatives that improve awareness of and access to mental-health support.</p>
+        </div>
+      </div>
+
+      <p class="note reveal" style="margin-top:16px">Professional pathways and eligibility rules can change. I will verify the requirements with official Indian regulatory and university sources before making postgraduate or training decisions.</p>
+    </section>
+
+    <section id="contact">
+      <div class="head reveal">
+        <span class="eyebrow">Philosophy and contact</span>
+        <h2>Growth is a journey</h2>
+        <p class="muted">I see my student years as a chance to become more informed, thoughtful and capable. I want to approach psychology with curiosity, humility and respect for the lived experiences of others.</p>
+      </div>
+
+      <div class="glass tilt contact reveal">
+        <span class="eyebrow lift">Email</span>
+        <span class="mail lift" id="mail">miftahbhat35@gmail.com</span>
+        <div class="cta lift">
+          <a class="btn primary" href="mailto:miftahbhat35@gmail.com">Write an email</a>
+          <button class="btn" id="copy" type="button">Copy address</button>
+        </div>
+      </div>
+
+      <footer>
+        This portfolio reflects the information provided by the student and is a living document. It can be updated with verified academic results, completed courses, certificates, projects, volunteering and other experiences over time.
+      </footer>
     </section>
   </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Email address copied</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    (function () {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      var progressBar = document.getElementById("progressBar");
+      var navLinks = Array.from(document.querySelectorAll("#navLinks a"));
+      var sections = navLinks.map(function (a) {
+        return document.querySelector(a.getAttribute("href"));
+      }).filter(Boolean);
+
+      function updateScrollUI() {
+        var doc = document.documentElement;
+        var max = Math.max(1, doc.scrollHeight - window.innerHeight);
+        var pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+        if (progressBar) progressBar.style.width = pct.toFixed(2) + "%";
+
+        var currentId = sections[0] ? sections[0].id : "";
+        var probeY = window.scrollY + window.innerHeight * 0.32;
+        for (var i = 0; i < sections.length; i++) {
+          if (sections[i].offsetTop <= probeY) {
+            currentId = sections[i].id;
+          }
+        }
+        navLinks.forEach(function (a) {
+          var match = a.getAttribute("href") === "#" + currentId;
+          a.classList.toggle("active", match);
+        });
+      }
+
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      window.addEventListener("resize", updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      var revealEls = document.querySelectorAll(".reveal");
+      if (reduce || !("IntersectionObserver" in window)) {
+        revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+        revealEls.forEach(function (el) { io.observe(el); });
+      }
+
+      if (fine && !reduce) {
+        document.querySelectorAll(".tilt").forEach(function (el) {
+          el.addEventListener("pointermove", function (e) {
+            var r = el.getBoundingClientRect();
+            var x = (e.clientX - r.left) / r.width;
+            var y = (e.clientY - r.top) / r.height;
+            el.style.setProperty("--ry", ((x - 0.5) * 7.5).toFixed(2) + "deg");
+            el.style.setProperty("--rx", ((0.5 - y) * 7.5).toFixed(2) + "deg");
+            el.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+            el.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+          });
+          el.addEventListener("pointerleave", function () {
+            el.style.setProperty("--rx", "0deg");
+            el.style.setProperty("--ry", "0deg");
+          });
+        });
+      }
+
+      var stepCards = document.querySelectorAll("#roadmapSteps .step");
+      stepCards.forEach(function (card) {
+        function selectStep() {
+          stepCards.forEach(function (c) {
+            var active = c === card;
+            c.classList.toggle("is-selected", active);
+            c.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+        }
+        card.addEventListener("click", selectStep);
+        card.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectStep();
+          }
+        });
+      });
+
+      var btn = document.getElementById("copy");
+      var toast = document.getElementById("toast");
+      var toastTimer = null;
+
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2200);
+      }
+
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var text = document.getElementById("mail").textContent;
+          var done = function () {
+            btn.textContent = "Copied";
+            showToast("Email address copied to clipboard");
+            setTimeout(function () { btn.textContent = "Copy address"; }, 1800);
+          };
+          var fallback = function () {
+            var rng = document.createRange();
+            rng.selectNodeContents(document.getElementById("mail"));
+            var s = window.getSelection();
+            s.removeAllRanges();
+            s.addRange(rng);
+            btn.textContent = "Address selected";
+            showToast("Press Ctrl/Cmd + C to copy");
+          };
+          try {
+            navigator.clipboard.writeText(text).then(done, fallback);
+          } catch (e) {
+            fallback();
+          }
+        });
+      }
+
+      if (!window.THREE) return;
+      var canvas = document.getElementById("scene");
+      var renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+      } catch (e) {
+        return;
+      }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      var scene = new THREE.Scene();
+      var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 120);
+      camera.position.set(0, 0, 14);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+      var l1 = new THREE.PointLight(0x5eead0, 1.7, 65); l1.position.set(-8, 6, 10); scene.add(l1);
+      var l2 = new THREE.PointLight(0xffb547, 1.5, 65); l2.position.set(9, -4, 8); scene.add(l2);
+      var l3 = new THREE.PointLight(0xff7a8a, 1.2, 65); l3.position.set(0, -14, 9); scene.add(l3);
+
+      function glassMat(c) {
+        return new THREE.MeshPhysicalMaterial({
+          color: c,
+          roughness: 0.12,
+          metalness: 0.16,
+          clearcoat: 1,
+          clearcoatRoughness: 0.08,
+          transparent: true,
+          opacity: 0.68
+        });
+      }
+
+      var defs = [
+        { g: new THREE.IcosahedronGeometry(1.75, 0), c: 0x5eead0, x: 5.3, y: 0.5 },
+        { g: new THREE.TorusGeometry(1.22, 0.4, 24, 64), c: 0xffb547, x: -5.6, y: -4.8 },
+        { g: new THREE.OctahedronGeometry(1.52, 0), c: 0xff7a8a, x: 5.8, y: -9.8 },
+        { g: new THREE.SphereGeometry(1.18, 40, 40), c: 0x7fd6ff, x: -5.5, y: -14.5 },
+        { g: new THREE.TorusKnotGeometry(1.02, 0.3, 120, 16), c: 0x5eead0, x: 5.4, y: -19.5 },
+        { g: new THREE.DodecahedronGeometry(1.42, 0), c: 0xffb547, x: -5.2, y: -24.5 }
+      ];
+
+      var meshes = defs.map(function (d, i) {
+        var m = new THREE.Mesh(d.g, glassMat(d.c));
+        var wire = new THREE.Mesh(
+          d.g,
+          new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.14 })
+        );
+        m.add(wire);
+        m.position.set(d.x, d.y, -1 - (i % 3));
+        m.userData = { baseY: d.y, baseX: d.x, ph: i * 1.35 };
+        scene.add(m);
+        return m;
+      });
+
+      var starCount = 140;
+      var starPositions = new Float32Array(starCount * 3);
+      for (var s = 0; s < starCount; s++) {
+        starPositions[s * 3] = (Math.random() - 0.5) * 26;
+        starPositions[s * 3 + 1] = (Math.random() - 1.1) * 32;
+        starPositions[s * 3 + 2] = -3 - Math.random() * 14;
+      }
+      var starGeo = new THREE.BufferGeometry();
+      starGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+      var starMat = new THREE.PointsMaterial({
+        color: 0xbefaf0,
+        size: 0.085,
+        transparent: true,
+        opacity: 0.45
+      });
+      var stars = new THREE.Points(starGeo, starMat);
+      scene.add(stars);
+
+      var px = 0, py = 0, tx = 0, ty = 0, span = 24.5;
+      window.addEventListener("pointermove", function (e) {
+        tx = (e.clientX / window.innerWidth - 0.5) * 2;
+        ty = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      function size() {
+        var w = window.innerWidth, h = window.innerHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        var narrow = w < 720;
+        camera.position.z = narrow ? 18 : 14;
+        camera.updateProjectionMatrix();
+      }
+      size();
+      window.addEventListener("resize", size);
+
+      var t0 = performance.now();
+      function frame() {
+        var t = (performance.now() - t0) / 1000;
+        var doc = document.documentElement;
+        var max = Math.max(1, doc.scrollHeight - window.innerHeight);
+        var p = Math.min(1, Math.max(0, window.scrollY / max));
+        px += (tx - px) * 0.05;
+        py += (ty - py) * 0.05;
+        camera.position.y = -p * span;
+        camera.position.x = px * 0.85;
+
+        meshes.forEach(function (m, i) {
+          var u = m.userData;
+          m.rotation.x = t * 0.16 + u.ph + py * 0.3;
+          m.rotation.y = t * 0.22 + u.ph + px * 0.3;
+          m.position.y = u.baseY + Math.sin(t * 0.55 + u.ph) * 0.36;
+          m.position.x = u.baseX + (window.innerWidth < 720 ? (u.baseX > 0 ? 1.8 : -1.8) : 0);
+        });
+
+        stars.rotation.y = t * 0.015 + px * 0.04;
+        renderer.render(scene, camera);
+        if (!reduce) requestAnimationFrame(frame);
+      }
+      frame();
+      if (reduce) window.addEventListener("scroll", frame, { passive: true });
+    })();
+  </script>
 </body>
 </html>
